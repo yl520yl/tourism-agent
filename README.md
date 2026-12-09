@@ -25,7 +25,7 @@ python -m pytest -q                    # 44 个测试，1~2 秒
 |---|---|---|
 | `python -m cli.main demo` | 一条命跑测试问句，打印意图/计划/轨迹/答案 | 会（结果走缓存，重复跑基本不花） |
 | `python -m cli.main demo --q "石林最近的负面评论变多没"` | 只跑一个问题 | 会 |
-| `python -m cli.main serve` | Web 工作台（SSE 推执行轨迹） | 会 |
+| `python -m cli.main serve` | Web 工作台（SSE 流式回答；v3 起界面不再展示执行轨迹，`runs` 仍可回放） | 会 |
 | `python -m cli.main eval` | 零人工评测：探针集 + 公开标签 | 首次会，之后走缓存 |
 | `python -m cli.main exp` | 实验二 + 实验三，刷新报告 | 会 |
 | `python -m cli.main cache` | 看缓存条目与命中率 | 不会 |

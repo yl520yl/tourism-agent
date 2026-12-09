@@ -71,7 +71,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 /* ---------------------------------------------------------- 顶栏 */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:20px 30px 14px;max-width:1620px;margin:0 auto;
+  padding:20px 30px 14px;max-width:1240px;margin:0 auto;
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .mark{
@@ -99,9 +99,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 /* ---------------------------------------------------------- 布局 */
 .grid{
   display:grid;
-  grid-template-columns:264px minmax(0,1fr) 372px;
+  grid-template-columns:264px minmax(0,1fr);
   gap:18px;padding:0 30px 26px;
-  max-width:1620px;margin:0 auto;
+  max-width:1240px;margin:0 auto;
   height:calc(100vh - 84px);
 }
 .panel{
@@ -193,8 +193,10 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
   background:linear-gradient(180deg,#FDFCFA 0%,#FFFFFF 120px);
   display:flex;flex-direction:column;gap:2px;
 }
+/* 单栏对话：内容居中限宽，避免宽屏下气泡拉得过长 */
+.chat .panel-body > *{width:100%;max-width:840px;margin-left:auto;margin-right:auto}
 .welcome{
-  margin:auto;text-align:center;padding:24px 16px;max-width:420px;
+  margin:auto;text-align:center;padding:24px 16px;max-width:440px;
 }
 .welcome .wm{
   margin:0 auto 14px;width:44px;height:44px;border-radius:var(--r-pill);
@@ -245,6 +247,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
   flex:0 0 auto;border-top:1px solid var(--line);
   padding:12px 18px 14px;background:var(--surface);
 }
+.composer-inner{max-width:840px;margin:0 auto}
 .input-wrap{
   display:flex;gap:10px;align-items:flex-end;
   background:var(--surface-2);
@@ -286,101 +289,20 @@ button.send:disabled{opacity:.4;cursor:not-allowed;transform:none}
 }
 .chip:hover{border-color:#BFD9CB;background:var(--accent-soft);color:var(--accent)}
 
-/* ---------------------------------------------------- 右：执行轨迹 */
-.trace-list{position:relative;padding-left:2px}
-.trace-list::before{
-  content:"";position:absolute;left:12px;top:10px;bottom:10px;width:1px;
-  background:linear-gradient(180deg,transparent,var(--line-2) 12%,var(--line-2) 88%,transparent);
-}
-/* 空状态不画时间轴，避免多余竖线 */
-.trace-list:has(.empty-trace)::before{display:none}
-.empty-trace{
-  color:var(--faint);font-size:var(--fs-sm);text-align:center;
-  padding:34px 10px;line-height:2;
-}
-.empty-mark{display:block;font-size:15px;color:#C9C4B7;margin-bottom:6px}
-
-.ti{
-  position:relative;padding:8px 10px 10px 26px;
-  border-radius:var(--r-s);
-  animation:rise .28s cubic-bezier(.22,1,.36,1) both;
-  transition:background .25s ease;
-}
-/* 当前正在执行的节点 */
-.ti.active{background:var(--accent-tint)}
-.ti.active::after{
-  content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
-  border-radius:2px;background:var(--accent-2);
-}
-.ti-dot{
-  position:absolute;left:7px;top:13px;width:9px;height:9px;border-radius:50%;
-  background:var(--surface);border:1.5px solid var(--line-2);z-index:1;
-  transition:border-color .2s ease,background .2s ease;
-}
-.ti-dot.plan{border-color:var(--warn)}
-.ti-dot.call{border-color:var(--warn);background:var(--warn-soft);animation:pulse 1.5s ease-in-out infinite}
-.ti-dot.result{border-color:var(--accent-2);background:var(--accent-2)}
-.ti-dot.answer{border-color:var(--accent);background:var(--accent)}
-.ti.active .ti-dot{box-shadow:0 0 0 3px rgba(44,122,94,.12)}
-
-.ti-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;user-select:none}
-.ti-title{font-size:var(--fs-sm);color:var(--ink-2);font-weight:500}
-.ti-title code{
-  font-family:inherit;font-size:var(--fs-sm);font-weight:600;
-  color:var(--accent);letter-spacing:.01em;
-}
-.ti-sub{font-size:var(--fs-xs);color:var(--faint);letter-spacing:.02em}
-.ti-body{margin-top:5px}
-
-.kv{display:flex;gap:9px;font-size:var(--fs-xs);line-height:1.75;color:var(--ink-2);margin-top:2px}
-.kv span{flex:0 0 auto;min-width:56px;color:var(--faint)}
-.kv code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:var(--fs-xs);color:var(--ink-2);word-break:break-all;
-}
-
-.res{
-  margin-top:6px;background:var(--surface-2);
-  border:1px solid var(--line);border-left:2px solid #D6E3DB;
-  border-radius:var(--r-s);padding:8px 10px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:var(--fs-xs);line-height:1.7;color:var(--ink-2);
-  white-space:pre-wrap;word-break:break-all;
-  max-height:150px;overflow:auto;
-}
-.res.err{background:var(--alert-soft);border-color:#EFDAD3;border-left-color:var(--alert);color:var(--alert)}
-
+/* ------------------------------------------- 思考中指示（回答气泡内） */
 .thinking{display:inline-flex;gap:3px;align-items:center;margin-left:5px}
 .thinking i{width:3.5px;height:3.5px;border-radius:50%;background:#B9C0BB;animation:blink 1.2s ease-in-out infinite}
 .thinking i:nth-child(2){animation-delay:.15s}
 .thinking i:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 
-/* 底部统计条 */
-.stats{
-  flex:0 0 auto;border-top:1px solid var(--line);
-  padding:11px 14px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:var(--surface-2);
-}
-.stat{text-align:center;position:relative}
-.stat + .stat::before{
-  content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line);
-}
-.stat .n{
-  font-size:var(--fs-lg);font-weight:600;color:var(--accent);
-  line-height:1.35;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
-}
-.stat .n.gold{color:var(--warn)}
-.stat .k{font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:1px}
-
 /* ---------------------------------------------------------- 响应式 */
 @media (max-width:1420px){
-  .grid{grid-template-columns:244px minmax(0,1fr) 344px;gap:15px;padding:0 22px 22px}
+  .grid{grid-template-columns:244px minmax(0,1fr);gap:15px;padding:0 22px 22px}
   .topbar{padding:18px 22px 12px}
 }
 @media (max-width:1200px){
-  .grid{grid-template-columns:224px minmax(0,1fr) 320px;gap:13px;padding:0 18px 18px}
+  .grid{grid-template-columns:224px minmax(0,1fr);gap:13px;padding:0 18px 18px}
   .topbar{padding:16px 18px 12px}
   .brand h1{font-size:var(--fs-md)}
   .bubble{max-width:92%}
@@ -395,9 +317,7 @@ button.send:disabled{opacity:.4;cursor:not-allowed;transform:none}
   .panel{min-height:0}
   .chat{order:1}
   .chat .panel-body{min-height:56vh;max-height:none}
-  .trace-panel{order:2}
-  .trace-panel .panel-body{max-height:46vh}
-  .overview{order:3}
+  .overview{order:2}
   .overview .panel-body{max-height:none}
   /* 窄屏保留服务状态，只压缩尺寸，不整块隐藏 */
   .badge{padding:5px 10px;font-size:var(--fs-xs)}

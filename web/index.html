@@ -13,7 +13,7 @@
     <div class="mark">昆</div>
     <div class="brand-text">
       <h1>昆明文旅评论智能分析</h1>
-      <p>多智能体协作 · 全链路可追溯</p>
+      <p>多智能体协作 · 结论可溯源</p>
     </div>
   </div>
   <div class="topbar-right">
@@ -54,7 +54,7 @@
     </div>
   </aside>
 
-  <!-- ===== 中：对话 ===== -->
+  <!-- ===== 右：对话 ===== -->
   <section class="panel chat">
     <div class="panel-head">
       <h2>对话</h2>
@@ -64,40 +64,19 @@
       <div class="welcome">
         <div class="wm">✦</div>
         <h3>问一个关于昆明文旅评论的问题</h3>
-        <p>系统自己决定要不要查数据、查几次<br>执行过程在右侧逐节点展开</p>
+        <p>系统自己决定要不要查数据、查几次<br>回答下方附可回溯的证据评论编号</p>
       </div>
     </div>
     <form class="composer" id="composer">
-      <div class="input-wrap">
-        <textarea id="q" rows="1" placeholder="比如：昆明站片区酒店近期游客主要抱怨什么？"></textarea>
-        <button class="send" id="send" type="submit">发送</button>
+      <div class="composer-inner">
+        <div class="input-wrap">
+          <textarea id="q" rows="1" placeholder="比如：昆明站片区酒店近期游客主要抱怨什么？"></textarea>
+          <button class="send" id="send" type="submit">发送</button>
+        </div>
+        <div class="chips" id="chips"></div>
       </div>
-      <div class="chips" id="chips"></div>
     </form>
   </section>
-
-  <!-- ===== 右：执行轨迹 ===== -->
-  <aside class="panel trace-panel">
-    <div class="panel-head">
-      <h2>执行轨迹</h2>
-      <span class="hint" id="traceHint">等待任务</span>
-    </div>
-    <div class="panel-body">
-      <div class="trace-list" id="trace">
-        <div class="empty-trace">
-          <span class="empty-mark">◇</span>
-          还没有任务<br>
-          提问后依次显示 规划 → 工具调用 → 结果回喂 → 生成回答
-        </div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="n" id="sLlm">0</div><div class="k">模型调用</div></div>
-      <div class="stat"><div class="n" id="sTool">0</div><div class="k">工具调用</div></div>
-      <div class="stat"><div class="n" id="sTok">0</div><div class="k">TOKEN</div></div>
-      <div class="stat"><div class="n gold" id="sTime">—</div><div class="k">耗时</div></div>
-    </div>
-  </aside>
 
 </main>
 
