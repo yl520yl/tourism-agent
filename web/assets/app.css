@@ -399,6 +399,7 @@ button.send:disabled{opacity:.4;cursor:not-allowed;transform:none}
   .trace-panel .panel-body{max-height:46vh}
   .overview{order:3}
   .overview .panel-body{max-height:none}
-  .badge{display:none}
-  .topbar{padding:15px 16px 11px}
+  /* 窄屏保留服务状态，只压缩尺寸，不整块隐藏 */
+  .badge{padding:5px 10px;font-size:var(--fs-xs)}
+  .topbar{padding:15px 16px 11px;gap:12px}
 }
