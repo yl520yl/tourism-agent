@@ -33,6 +33,11 @@ async function loadOverview(){
 function clearTrace(){
   $('#trace').innerHTML = '';
 }
+/* 高亮“当前正在执行”的节点：只让最后一个节点处于 active */
+function markActive(el){
+  document.querySelectorAll('.ti.active').forEach(n => n.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
 function traceNode(id, dotKind, titleHtml, sub){
   const el = document.createElement('div');
   el.className = 'ti'; el.id = id;
@@ -42,6 +47,7 @@ function traceNode(id, dotKind, titleHtml, sub){
       <span class="ti-sub">${esc(sub || '')}</span></div>
     <div class="ti-body"></div>`;
   $('#trace').appendChild(el);
+  markActive(el);
   return el;
 }
 function kvHtml(obj){
@@ -94,6 +100,10 @@ async function ask(question){
   const botEl = addBot();
   clearTrace();
   $('#traceHint').textContent = '运行中…';
+  $('#sLlm').textContent = '0';
+  $('#sTool').textContent = '0';
+  $('#sTok').textContent = '0';
+  $('#sTime').textContent = '—';
   setBusy(true);
 
   let answerText = '', evidence = [];
@@ -168,6 +178,7 @@ async function ask(question){
           if(node){
             node.querySelector('.ti-dot').className = 'ti-dot result';
             node.querySelector('.ti-body').insertAdjacentHTML('beforeend', html);
+            markActive(node);
             delete pending[key];
           }else{
             traceNode('ti-res-' + key, 'result', '结果 <code>' + esc(ev.tool) + '</code>', '')
@@ -190,6 +201,12 @@ async function ask(question){
           $('#sLlm').textContent = s.llm_calls ?? 0;
           $('#sTool').textContent = s.tool_calls ?? 0;
           $('#sTok').textContent = s.tokens ?? 0;
+          if(s.elapsed != null){
+            /* 契约：done.stats.elapsed 单位是“秒”（serving/bridge.py 用 round(...,1)） */
+            const sec = Number(s.elapsed);
+            $('#sTime').textContent = sec.toFixed(1) + 's';
+          }
+          markActive(null);
         }
       }
     }
@@ -264,4 +281,22 @@ document.querySelectorAll('.chip').forEach(btn => {
 });
 
 loadOverview();
+
+/* 首屏就把服务状态显示出来，不必等到第一次提问 */
+(async function probeHealth(){
+  try{
+    const h = await (await fetch('/api/health')).json();
+    const b = $('#badge');
+    if(h.live){
+      b.classList.add('live');
+      $('#badgeText').textContent = '真实模型 · ' + (h.model || 'live');
+    }else{
+      b.classList.remove('live');
+      $('#badgeText').textContent = '演示模式 · 未配置 API key';
+    }
+  }catch(e){
+    $('#badgeText').textContent = '后端未连接';
+  }
+})();
+
 $('#q').focus();

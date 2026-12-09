@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昆明文旅评论智能分析 · 多智能体工作台</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
@@ -12,32 +11,45 @@
 <header class="topbar">
   <div class="brand">
     <div class="mark">昆</div>
-    <div>
+    <div class="brand-text">
       <h1>昆明文旅评论智能分析</h1>
-      <p>多智能体协作工作台 · 调试版</p>
+      <p>多智能体协作 · 全链路可追溯</p>
     </div>
   </div>
-  <div class="badge" id="badge"><span class="pulse"></span><span id="badgeText">正在连接…</span></div>
+  <div class="topbar-right">
+    <div class="badge" id="badge"><span class="pulse"></span><span id="badgeText">正在连接…</span></div>
+  </div>
 </header>
 
 <main class="grid">
 
   <!-- ===== 左：数据总览 ===== -->
-  <aside class="panel">
+  <aside class="panel overview">
     <div class="panel-head">
       <h2>数据总览</h2>
       <span class="hint">REAL TEXT</span>
     </div>
     <div class="panel-body">
       <div class="kpis">
-        <div class="kpi"><span class="num" id="kpiTotal">—</span><span class="lbl">评论总量</span></div>
-        <div class="kpi"><span class="num" id="kpiNeg">—</span><span class="lbl">负面评论</span></div>
+        <div class="kpi">
+          <span class="num" id="kpiTotal">—</span>
+          <span class="lbl">评论总量</span>
+        </div>
+        <div class="kpi kpi-warn">
+          <span class="num" id="kpiNeg">—</span>
+          <span class="lbl">负面评论</span>
+        </div>
       </div>
-      <div class="sec-title">各对象负面占比</div>
-      <div id="objList"></div>
+
+      <div class="sec-title">
+        <span>各对象负面占比</span>
+        <span class="sec-note">点击提问</span>
+      </div>
+      <div id="objList" class="obj-list"></div>
+
       <div class="tagline">
-        点击对象名可快速提问。<br>
-        评论文本为携程酒店点评公开语料（7,766 条，清洗后 6,857 条）；对象、时间、星级为规则生成的演示字段，非真实商户数据。
+        <strong>数据口径</strong>
+        评论文本为携程酒店点评公开语料 7,766 条，清洗后 6,857 条；对象、时间、星级为规则生成的演示字段，非真实商户数据。
       </div>
     </div>
   </aside>
@@ -52,7 +64,7 @@
       <div class="welcome">
         <div class="wm">✦</div>
         <h3>问一个关于昆明文旅评论的问题</h3>
-        <p>系统会自己决定要不要查数据、查几次，<br>执行过程在右侧实时展开。</p>
+        <p>系统自己决定要不要查数据、查几次<br>执行过程在右侧逐节点展开</p>
       </div>
     </div>
     <form class="composer" id="composer">
@@ -65,20 +77,25 @@
   </section>
 
   <!-- ===== 右：执行轨迹 ===== -->
-  <aside class="panel">
+  <aside class="panel trace-panel">
     <div class="panel-head">
       <h2>执行轨迹</h2>
       <span class="hint" id="traceHint">等待任务</span>
     </div>
     <div class="panel-body">
       <div class="trace-list" id="trace">
-        <div class="empty-trace">还没有任务。<br>左侧提问后，这里会逐步显示<br>规划 → 工具调用 → 结果回喂 → 生成回答。</div>
+        <div class="empty-trace">
+          <span class="empty-mark">◇</span>
+          还没有任务<br>
+          提问后依次显示 规划 → 工具调用 → 结果回喂 → 生成回答
+        </div>
       </div>
     </div>
     <div class="stats">
       <div class="stat"><div class="n" id="sLlm">0</div><div class="k">模型调用</div></div>
-      <div class="stat"><div class="n gold" id="sTool">0</div><div class="k">工具调用</div></div>
+      <div class="stat"><div class="n" id="sTool">0</div><div class="k">工具调用</div></div>
       <div class="stat"><div class="n" id="sTok">0</div><div class="k">TOKEN</div></div>
+      <div class="stat"><div class="n gold" id="sTime">—</div><div class="k">耗时</div></div>
     </div>
   </aside>
 
